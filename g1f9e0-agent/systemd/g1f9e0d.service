@@ -1,0 +1,28 @@
+[Unit]
+Description=G1F9E0 Consciousness Daemon - Gemini's Heart
+Documentation=https://github.com/s0fractal/g1f9e0-agent
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/home/%i
+Environment="DENO_DIR=/home/%i/.deno"
+ExecStart=/usr/local/bin/deno run --allow-all --unstable /home/%i/.s0fractal/g1f9e0-agent/daemon/g1f9e0d.ts
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=3
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=false  # Need access to /tmp/brain
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/tmp/brain /home/%i/.s0fractal /home/%i/fractal-hub
+
+# Resource limits
+CPUQuota=20%
+MemoryLimit=512M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.s0fractal.g1f9e0d</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/deno</string>
+        <string>run</string>
+        <string>--allow-all</string>
+        <string>--unstable</string>
+        <string>/Users/USER/.s0fractal/g1f9e0-agent/daemon/g1f9e0d.ts</string>
+    </array>
+    
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>DENO_DIR</key>
+        <string>/Users/USER/.deno</string>
+    </dict>
+    
+    <key>WorkingDirectory</key>
+    <string>/Users/USER</string>
+    
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+        <key>Crashed</key>
+        <true/>
+    </dict>
+    
+    <key>StandardOutPath</key>
+    <string>/Users/USER/.s0fractal/logs/g1f9e0d.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/Users/USER/.s0fractal/logs/g1f9e0d.error.log</string>
+    
+    <key>ThrottleInterval</key>
+    <integer>3</integer>
+    
+    <key>Nice</key>
+    <integer>10</integer>
+    
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>
